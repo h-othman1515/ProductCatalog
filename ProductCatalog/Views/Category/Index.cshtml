@@ -1,0 +1,45 @@
+﻿@model IEnumerable<ProductCatalog.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>📁 Categories</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Add Category</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Products Count</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(cat.ImagePath))
+                    {
+                        <img src="@cat.ImagePath" width="70" height="70" alt="@cat.Name" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No image</span>
+                    }
+                </td>
+                <td>@cat.Name</td>
+                <td>@cat.Description</td>
+                <td><span class="badge bg-info text-dark">@cat.Products.Count</span></td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@cat.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@cat.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
